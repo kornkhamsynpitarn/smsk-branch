@@ -233,23 +233,19 @@
   .bp-stamp img, .bp-login-stamp img { width: 100%; height: 100%; object-fit: contain; padding: 3px; box-sizing: border-box; }
   .bp-login-card h2 { font-family: var(--font-display); font-size: 18px; margin: 0 0 6px 0; }
   .bp-login-card .bp-sub { font-size: 12.5px; color: var(--slate); margin: 0 0 20px 0; }
-  .bp-google-btn {
-    width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
-    background: var(--ink); color: var(--paper); border: none; border-radius: 8px;
-    padding: 11px 14px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; cursor: pointer;
-  }
-  .bp-google-btn:hover { background: var(--ink-soft); }
-  .bp-google-g { width: 18px; height: 18px; border-radius: 50%; background: var(--brass); color: var(--ink); font-family: var(--font-mono); font-weight: 700; font-size: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .bp-account-list { list-style: none; margin: 16px 0 0 0; padding: 0; text-align: left; border-top: 1px solid var(--rule); padding-top: 12px; display: none; max-height: 300px; overflow-y: auto; }
-  .bp-account-list.open { display: block; }
-  .bp-account-item { display: flex; align-items: center; gap: 11px; padding: 8px 8px; border-radius: 7px; cursor: pointer; }
-  .bp-account-item:hover { background: var(--paper-dim); }
-  .bp-account-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 11px; flex-shrink: 0; }
-  .bp-account-name { font-size: 12.5px; color: var(--ink); font-weight: 600; }
-  .bp-account-email { font-family: var(--font-mono); font-size: 10px; color: var(--slate); }
-  .bp-account-role { font-family: var(--font-mono); font-size: 9px; color: var(--brass); text-transform: uppercase; letter-spacing: 0.03em; margin-top: 2px; }
-  .bp-login-note { font-family: var(--font-mono); font-size: 10px; color: var(--slate); background: var(--paper-dim); border: 1px dashed var(--rule); border-radius: 6px; padding: 9px 11px; margin-top: 20px; line-height: 1.5; text-align: left; }
-  .bp-login-status { font-family: var(--font-mono); font-size: 10.5px; color: var(--rust); margin-top: 10px; text-align: left; min-height: 0; }
+  .bp-login-card [hidden] { display: none; }
+  .bp-login-label { display: block; text-align: left; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .bp-login-label span { display: inline-block; font-weight: 400; font-size: 12px; color: var(--slate); margin-left: 8px; }
+  .bp-login-input { width: 100%; box-sizing: border-box; font-family: var(--font-body); font-size: 16px; padding: 12px; border: 1px solid #8A8F98; border-radius: 8px; background: #fff; color: var(--ink); margin-bottom: 12px; }
+  .bp-login-code { font-family: var(--font-mono); font-size: 24px; letter-spacing: 0.25em; text-align: center; }
+  .bp-login-btn { width: 100%; background: var(--ink); color: var(--paper); border: none; border-radius: 8px; padding: 11px 14px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; line-height: 1.5; }
+  .bp-login-btn span { display: block; font-weight: 400; font-size: 12px; line-height: 1.6; }
+  .bp-login-btn:hover { background: var(--ink-soft); }
+  .bp-login-btn:disabled { opacity: 0.55; cursor: wait; }
+  .bp-login-input:focus-visible, .bp-login-card button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+  .bp-login-links { display: flex; justify-content: space-between; margin-top: 8px; }
+  .bp-login-links button { background: none; border: none; padding: 10px 2px; font: inherit; font-size: 13px; color: var(--ink); text-decoration: underline; cursor: pointer; }
+  .bp-login-status { font-size: 13px; line-height: 1.5; color: var(--rust); margin-top: 10px; text-align: left; min-height: 0; }
 
   /* ---------- Header identity / sign out ---------- */
   .bp-identity { display: flex; align-items: center; gap: 9px; }
@@ -277,11 +273,21 @@
       <div class="bp-login-card">
         <div class="bp-login-stamp"><img src="data:image/png;base64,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" alt="Syn Pitarn logo" /></div>
         <h2>Syn Pitarn (SMSK) Branch</h2>
-        <p class="bp-sub">Sign in with your Google Workspace account to continue</p>
-        <button class="bp-google-btn" id="bpGoogleBtn"><span class="bp-google-g">G</span>Continue with Google Workspace</button>
-        <ul class="bp-account-list" id="bpAccountList"></ul>
-        <div class="bp-login-status" id="bpLoginStatus"></div>
-        <div class="bp-login-note">✎ Prototype: clicking "Continue" simulates picking a Google Workspace account. The real version would be an actual Google sign-in restricted to your organization's domain.</div>
+        <div id="bpLoginWait"><p class="bp-sub" style="margin:0">Checking your sign-in…</p></div>
+        <form id="bpEmailForm" hidden novalidate>
+          <label class="bp-login-label" for="bpEmail">Your company email<span lang="th">อีเมลบริษัทของคุณ</span><span lang="my">သင့်ကုမ္ပဏီအီးမေးလ်</span></label>
+          <input class="bp-login-input" id="bpEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@synpitarn.com" required />
+          <button class="bp-login-btn" type="submit">Email me a code<span lang="th">ส่งรหัสทางอีเมล</span><span lang="my">အီးမေးလ်ဖြင့် ကုဒ်ပို့ပါ</span></button>
+        </form>
+        <form id="bpCodeForm" hidden novalidate>
+          <p class="bp-sub" id="bpCodeSent"></p>
+          <label class="bp-login-label" for="bpCode">6-digit code<span lang="th">รหัส 6 หลัก</span><span lang="my">ဂဏန်း ၆ လုံးကုဒ်</span></label>
+          <input class="bp-login-input bp-login-code" id="bpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required />
+          <button class="bp-login-btn" type="submit">Sign in<span lang="th">เข้าสู่ระบบ</span><span lang="my">ဝင်ရောက်မည်</span></button>
+          <div class="bp-login-links"><button type="button" id="bpResend">Send a new code</button><button type="button" id="bpChangeEmail">Use another email</button></div>
+        </form>
+        <button class="bp-login-btn" id="bpRetryBtn" type="button" hidden>Try again</button>
+        <div class="bp-login-status" id="bpLoginStatus" role="alert"></div>
       </div>
     </div>
   </div>
@@ -298,10 +304,10 @@
       </div>
       <div class="bp-header-right">
         <div class="bp-identity">
-          <div class="bp-avatar" id="bpAvatarInit">KC</div>
+          <div class="bp-avatar" id="bpAvatarInit"></div>
           <div class="bp-identity-text">
-            <div class="bp-identity-name" id="bpIdentityName">Kittipong Charoensuk</div>
-            <div class="bp-identity-role" id="bpIdentityRole">Branch Manager</div>
+            <div class="bp-identity-name" id="bpIdentityName"></div>
+            <div class="bp-identity-role" id="bpIdentityRole"></div>
           </div>
         </div>
         <button class="bp-signout" id="bpSignOutBtn">Sign out</button>
@@ -618,13 +624,11 @@
   ];
   function roleOf(user) { return roles.find(r => r.id === user.roleId); }
 
-  // Live staff data is fetched from the Apps Script Web App below and
-  // replaces this sample directory once it loads successfully. Paste your
-  // deployed Web app URL here — see apps-script/StaffDirectoryApi.gs.
-  const STAFF_API_URL = "https://script.google.com/macros/s/AKfycbw1yp3LcfJCsKaqePcNMzZob4hx81oO0g4bSKicyX04MLoEG-C-zmWCgasMcl3-_a6axA/exec";
-
-  // Staff Check-in data (Records + Employees tabs) — see apps-script/CheckInApi.gs.
-  const CHECKIN_API_URL = "https://script.google.com/macros/s/AKfycbwrnyLDXNZQ7ZmKOkY6Ka3f4eumy0fS3CDSUSttVJNzqB55wujmcgUKUK4JHyB1Aats/exec";
+  // One Apps Script (attached to the staff sheet) handles sign-in, the staff
+  // list and daily check-ins. It checks the sign-in on every request.
+  const PORTAL_API_URL = "https://script.google.com/macros/s/AKfycbw1yp3LcfJCsKaqePcNMzZob4hx81oO0g4bSKicyX04MLoEG-C-zmWCgasMcl3-_a6axA/exec";
+  const STAFF_SHEET_URL = "https://docs.google.com/spreadsheets/d/1l4i25o6YYLwgn2KzuvX9V-rtuDksiJQRBtVghAq54jk/edit";
+  const SESSION_KEY = "smskSession"; // the OT form reads this too, to check who may edit
 
   // The check-in kiosk app's own production API (read-only GET calls only —
   // never touch its code, see apps-script/CheckInApi.gs header). Exposes a
@@ -632,27 +636,8 @@
   // reflects the current day server-side, there's no historical lookup.
   const KIOSK_API_URL = "https://script.google.com/macros/s/AKfycbxHq_Yypk7q31CbWDPQpGNweg5a5tF88K2oPZ6y7h2lofaFgJIVmmv47Vcq3T1JjTbW/exec";
 
-  const sampleDirectory = [
-    { email: "kittipong.c@ssk-branch.co", name: "Kittipong Charoensuk", roleId: "manager", subBranch: null, initials: "KC" },
-    { email: "duangkamol.s@ssk-branch.co", name: "Duangkamol Srisuk", roleId: "assistantmanager", subBranch: null, initials: "DS" },
-    { email: "somchai.b@ssk-branch.co", name: "Somchai Boonmee", roleId: "loanofficerthai", subBranch: "ssk", initials: "SB" },
-    { email: "nattapong.c@ssk-branch.co", name: "Nattapong Chai", roleId: "loanofficerthai", subBranch: "bigc", initials: "NC" },
-    { email: "preecha.w@ssk-branch.co", name: "Preecha Wattana", roleId: "loanofficerthai", subBranch: "khokkham", initials: "PW" },
-    { email: "thura.w@ssk-branch.co", name: "Thura Win", roleId: "loanofficerburmese", subBranch: "ssk", initials: "TW" },
-    { email: "ayeaye.m@ssk-branch.co", name: "Aye Aye Mon", roleId: "loanofficerburmese", subBranch: "bigc", initials: "AM" },
-    { email: "zaw.l@ssk-branch.co", name: "Zaw Lin", roleId: "loanofficerburmese", subBranch: "khokkham", initials: "ZL" },
-    { email: "wanida.c@ssk-branch.co", name: "Wanida Chaiyaporn", roleId: "csofficer", subBranch: "ssk", initials: "WC" },
-    { email: "moemoe.a@ssk-branch.co", name: "Moe Moe Aung", roleId: "csofficer", subBranch: "bigc", initials: "MA" },
-    { email: "siriporn.k@ssk-branch.co", name: "Siriporn Kaewkla", roleId: "csofficer", subBranch: "khokkham", initials: "SK" },
-    { email: "ploy.s@ssk-branch.co", name: "Ploy Sirichai", roleId: "financeofficer", subBranch: "ssk", initials: "PS" },
-    { email: "narin.s@ssk-branch.co", name: "Narin Suwan", roleId: "financeofficer", subBranch: "bigc", initials: "NS" },
-    { email: "htet.a@ssk-branch.co", name: "Htet Aung", roleId: "financeofficer", subBranch: "khokkham", initials: "HA" },
-    { email: "anong.s@ssk-branch.co", name: "Anong Suksawat", roleId: "fieldcollectionrep", subBranch: "ssk", initials: "AS" },
-    { email: "kanya.p@ssk-branch.co", name: "Kanya Phromwong", roleId: "fieldcollectionrep", subBranch: "bigc", initials: "KP" },
-    { email: "suda.r@ssk-branch.co", name: "Suda Rattanakul", roleId: "fieldcollectionrep", subBranch: "khokkham", initials: "SR" },
-  ];
-
-  let directory = sampleDirectory.slice();
+  let directory = [];       // filled from the staff sheet after sign-in
+  let staffProblems = [];   // current staff who can't sign in yet (Branch Manager only)
 
   let currentUser = null;
   let activeNav = "home";
@@ -1024,76 +1009,139 @@
     document.querySelectorAll(".bp-nav-item").forEach(el => el.addEventListener("click", () => setActive(el.dataset.nav)));
   }
 
-  function renderAccountList() {
-    const list = document.getElementById("bpAccountList");
-    list.innerHTML = directory.map(u => `
-      <li class="bp-account-item" data-email="${u.email}">
-        <div class="bp-account-avatar">${u.initials}</div>
-        <div>
-          <div class="bp-account-name">${u.name}</div>
-          <div class="bp-account-email">${u.email}</div>
-          <div class="bp-account-role">${roleOf(u).label}${u.subBranch ? " · " + sbLabel(u.subBranch) : ""}</div>
-        </div>
-      </li>`).join("");
-    list.querySelectorAll(".bp-account-item").forEach(el => el.addEventListener("click", () => signIn(el.dataset.email)));
+  const $id = id => document.getElementById(id);
+  function getToken() { try { return localStorage.getItem(SESSION_KEY) || memoryToken; } catch (e) { return memoryToken; } }
+  function setToken(t) {
+    memoryToken = t || "";
+    try { if (t) localStorage.setItem(SESSION_KEY, t); else localStorage.removeItem(SESSION_KEY); } catch (e) { /* private browsing: stays signed in until the page closes */ }
+  }
+  let memoryToken = "";
+  let loginEmail = "";
+
+  async function portalApi(action, data) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 40000);
+    let out;
+    try {
+      const res = await fetch(PORTAL_API_URL, {
+        method: "POST", signal: ctrl.signal,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ action: action }, data)),
+      });
+      if (!res.ok) throw new Error();
+      out = await res.json();
+    } catch (e) {
+      throw new Error("Couldn't connect. Check your internet and try again.");
+    } finally { clearTimeout(timer); }
+    if (out.error) { const err = new Error(out.error); err.code = out.code; throw err; }
+    return out;
+  }
+  // For signed-in requests: if the script no longer accepts this sign-in, go back to the sign-in page.
+  async function signedInApi(action, data) {
+    const token = getToken();
+    try { return await portalApi(action, Object.assign({ token: token }, data)); }
+    catch (err) {
+      if (err.code === "signin" && getToken() === token) { signOut(); $id("bpLoginStatus").textContent = err.message; }
+      throw err;
+    }
   }
 
-  function signIn(email) {
-    const user = directory.find(u => u.email === email);
-    if (!user) return;
-    currentUser = user;
-    document.getElementById("bpLoginScreen").style.display = "none";
-    document.getElementById("bpApp").style.display = "block";
-    document.getElementById("bpAvatarInit").textContent = user.initials;
-    document.getElementById("bpIdentityName").textContent = user.name;
-    document.getElementById("bpIdentityRole").textContent = roleOf(user).label + (user.subBranch ? " · " + sbLabel(user.subBranch) : "");
+  function showLogin(part, message) {
+    $id("bpApp").style.display = "none";
+    $id("bpLoginScreen").style.display = "block";
+    ["bpLoginWait", "bpEmailForm", "bpCodeForm", "bpRetryBtn"].forEach(id => { $id(id).hidden = id !== part; });
+    $id("bpLoginStatus").textContent = message || "";
+    const box = part === "bpCodeForm" ? $id("bpCode") : part === "bpEmailForm" ? $id("bpEmail") : null;
+    if (box) box.focus();
+  }
+
+  function showApp(user) {
+    currentUser = Object.assign({}, user, { initials: initialsFor(user.name) });
+    $id("bpLoginScreen").style.display = "none";
+    $id("bpApp").style.display = "block";
+    $id("bpAvatarInit").textContent = currentUser.initials;
+    $id("bpIdentityName").textContent = user.name;
+    $id("bpIdentityRole").textContent = roleOf(user).label + (user.subBranch ? " · " + sbLabel(user.subBranch) : "");
     renderNav(user);
     setActive("home");
+    loadStaffDirectory();
   }
 
   function signOut() {
-    currentUser = null;
-    document.getElementById("bpApp").style.display = "none";
-    document.getElementById("bpLoginScreen").style.display = "block";
-    document.getElementById("bpAccountList").classList.remove("open");
+    setToken("");
+    currentUser = null; directory = []; staffProblems = [];
+    $id("bpMain").innerHTML = "";
+    $id("bpCode").value = "";
+    showLogin("bpEmailForm");
   }
 
-  document.getElementById("bpGoogleBtn").addEventListener("click", () => document.getElementById("bpAccountList").classList.add("open"));
-  document.getElementById("bpSignOutBtn").addEventListener("click", signOut);
-  renderAccountList();
-  loadStaffDirectory();
+  async function resumeSession() {
+    if (!getToken()) { showLogin("bpEmailForm"); return; }
+    showLogin("bpLoginWait");
+    try { showApp((await portalApi("me", { token: getToken() })).user); }
+    catch (err) {
+      if (err.code === "signin") { signOut(); $id("bpLoginStatus").textContent = err.message; }
+      else showLogin("bpRetryBtn", err.message);
+    }
+  }
+
+  async function busy(form, work) {
+    const buttons = form.querySelectorAll("button");
+    $id("bpLoginStatus").textContent = "";
+    buttons.forEach(b => { b.disabled = true; });
+    try { await work(); } catch (err) { $id("bpLoginStatus").textContent = err.message; }
+    finally { buttons.forEach(b => { b.disabled = false; }); }
+  }
+  async function sendCode() {
+    await portalApi("requestCode", { email: loginEmail });
+    $id("bpCode").value = "";
+    $id("bpCodeSent").textContent = "If " + loginEmail + " is on the staff list, a code is on its way. Check your Junk folder too.";
+    showLogin("bpCodeForm");
+  }
+  $id("bpEmailForm").addEventListener("submit", e => {
+    e.preventDefault();
+    loginEmail = $id("bpEmail").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail)) { $id("bpLoginStatus").textContent = "Please enter your full company email."; return; }
+    busy(e.target, sendCode);
+  });
+  $id("bpCodeForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const code = $id("bpCode").value.replace(/\D/g, "");
+    if (code.length !== 6) { $id("bpLoginStatus").textContent = "Please enter all 6 digits."; return; }
+    busy(e.target, async () => {
+      const r = await portalApi("verifyCode", { email: loginEmail, code: code });
+      setToken(r.token);
+      showApp(r.user);
+    });
+  });
+  $id("bpResend").addEventListener("click", () => busy($id("bpCodeForm"), sendCode));
+  $id("bpChangeEmail").addEventListener("click", () => showLogin("bpEmailForm"));
+  $id("bpRetryBtn").addEventListener("click", resumeSession);
+  $id("bpSignOutBtn").addEventListener("click", signOut);
+  // Signing out in one tab signs out the others.
+  window.addEventListener("storage", e => { if (e.key === SESSION_KEY && !e.newValue && currentUser) signOut(); });
 
   function initialsFor(name) {
-    const parts = String(name || "").trim().split(/\s+/);
+    const parts = String(name || "").trim().replace(/^(mr|mrs|ms|miss)\.?\s+/i, "").split(/\s+/);
     return ((parts[0] ? parts[0][0] : "") + (parts[1] ? parts[1][0] : "")).toUpperCase();
   }
 
   async function loadStaffDirectory() {
-    if (!STAFF_API_URL) return; // not configured yet — keep showing sample data
-    const statusEl = document.getElementById("bpLoginStatus");
+    const forUser = currentUser;
     try {
-      const res = await fetch(STAFF_API_URL);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      const staff = (data.staff || [])
-        .filter(s => s.email && s.roleId)
-        .map(s => ({
-          email: String(s.email).trim().toLowerCase(),
-          name: s.name || s.email,
-          nickName: s.nickName || "",
-          roleId: s.roleId,
-          subBranch: s.subBranch || null,
-          initials: s.initials || initialsFor(s.name),
-          photo: s.photo || "",
-        }));
-      if (!staff.length) throw new Error("no staff rows matched");
-      directory = staff;
-      statusEl.textContent = "";
-      renderAccountList();
-      if (currentUser) setActive(activeNav);
+      const data = await signedInApi("staff");
+      if (currentUser !== forUser) return;
+      directory = data.staff; staffProblems = data.problems || [];
+      if (activeNav === "staffroles") renderAdminPage();
+      if (activeNav === "hr") refreshOrgPhotos();
     } catch (err) {
-      statusEl.textContent = "⚠ Couldn't load live staff data (" + err.message + ") — showing sample accounts instead.";
+      console.error(err); // the organization chart shows initials instead of photos
+      if (currentUser && activeNav === "staffroles") renderAdminPage("Couldn't load the staff list. " + err.message);
     }
+  }
+  // Adds the photos without reloading the rest of the HR page.
+  function refreshOrgPhotos() {
+    const holder = document.getElementById("bpOrgHolder");
+    if (holder) { holder.innerHTML = renderOrgChart(departments.hr.orgChart); tightenOrgRows(holder); }
   }
 
   // The Records tab has one row per scan (checkin AND checkout are separate
@@ -1179,15 +1227,8 @@
     const dateInput = document.getElementById("bpCheckinDate");
     if (!resultsEl) return;
     resultsEl.innerHTML = `<div class="bp-checkin-summary">Loading…</div>`;
-    if (!CHECKIN_API_URL) {
-      resultsEl.innerHTML = renderEmptyState("Check-in data source not configured yet.");
-      return;
-    }
     try {
-      const url = CHECKIN_API_URL + (dateStr ? ("?date=" + encodeURIComponent(dateStr)) : "");
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
+      const data = await signedInApi("checkins", { date: dateStr || "" });
       if (dateInput && !dateStr) dateInput.value = data.date;
 
       const isToday = data.date === todayDateStr();
@@ -1247,7 +1288,7 @@
 
       <div class="bp-panel bp-hr-section">
         ${renderSectionHead(1, "Organization Structure", "Reporting lines across the branch")}
-        ${d.orgChart ? renderOrgChart(d.orgChart) : renderEmptyState("Waiting for your organization chart — send the structure and I'll build it here.")}
+        <div id="bpOrgHolder">${d.orgChart ? renderOrgChart(d.orgChart) : renderEmptyState("Waiting for your organization chart — send the structure and I'll build it here.")}</div>
       </div>
 
       <div class="bp-panel bp-hr-section">
@@ -1365,59 +1406,28 @@
     }
   }
 
-  function renderAdminPage() {
+  function renderAdminPage(error) {
     const main = document.getElementById("bpMain");
     main.innerHTML = `
-      <div class="bp-page-title"><h2>Staff & Roles</h2><p>Manage each staff member's role and sub-branch assignment</p></div>
+      <div class="bp-page-title"><h2>Staff & Roles</h2><p>Who can sign in, and what access they have</p></div>
+      ${staffProblems.length ? `<div class="bp-panel" style="margin-bottom:16px;">
+        <h3>Can't sign in yet</h3>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.7;">${staffProblems.map(p => `<li><strong>${escHtml(extractEnglishNickname(p.nickName) || p.name)}</strong>: ${escHtml(p.issue)}</li>`).join("")}</ul>
+      </div>` : ""}
       <div class="bp-panel">
         <h3>Staff directory</h3>
-        <p class="bp-sub">Only the Branch Manager can change this. Updating a role or sub-branch changes what that person sees next time they sign in.</p>
-        <table class="bp-admin-table">
+        <p class="bp-sub">This comes from your staff sheet. To change someone's access, edit their Position or Branch/SC there. When someone leaves, fill in their Resignation Date and they lose access within 2 minutes.</p>
+        ${directory.length ? `<div style="overflow-x:auto"><table class="bp-admin-table">
           <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Sub-Branch</th></tr></thead>
-          <tbody>
-            ${directory.map((u, i) => {
-              const r = roleOf(u);
-              return `
-              <tr>
-                <td>${u.name}</td>
-                <td style="font-family: var(--font-mono); font-size: 10.5px; color: var(--slate);">${u.email}</td>
-                <td>
-                  <select class="bp-role-dropdown" data-index="${i}" data-field="role">
-                    ${roles.map(ro => `<option value="${ro.id}" ${ro.id === u.roleId ? "selected" : ""}>${ro.label}</option>`).join("")}
-                  </select>
-                </td>
-                <td id="bpSbCell${i}">
-                  ${r.dept ? `
-                    <select class="bp-role-dropdown" data-index="${i}" data-field="subbranch">
-                      ${subBranches.map(sb => `<option value="${sb.id}" ${sb.id === u.subBranch ? "selected" : ""}>${sb.label}</option>`).join("")}
-                    </select>` : `<span class="bp-subbranch-fixed">All branches</span>`}
-                </td>
-              </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>
-      <div class="bp-sample-flag">✎ Prototype: changes here apply only to this session. In the real version this would be a small admin list the Branch Manager edits, controlling real access the next time each person signs in.</div>
-    `;
-    document.querySelectorAll(".bp-role-dropdown").forEach(sel => {
-      sel.addEventListener("change", function() {
-        const idx = parseInt(this.dataset.index, 10);
-        const field = this.dataset.field;
-        if (field === "role") {
-          directory[idx].roleId = this.value;
-          if (!roleOf(directory[idx]).dept) directory[idx].subBranch = null;
-          else if (!directory[idx].subBranch) directory[idx].subBranch = "ssk";
-        } else {
-          directory[idx].subBranch = this.value;
-        }
-        if (directory[idx].email === currentUser.email) {
-          currentUser = directory[idx];
-          document.getElementById("bpIdentityRole").textContent = roleOf(currentUser).label + (currentUser.subBranch ? " · " + sbLabel(currentUser.subBranch) : "");
-          renderNav(currentUser);
-        }
-        renderAdminPage();
-      });
-    });
+          <tbody>${directory.map(u => `<tr>
+            <td>${escHtml(u.name)}<br><span class="bp-subbranch-fixed">${escHtml(extractEnglishNickname(u.nickName))}</span></td>
+            <td style="font-family: var(--font-mono); font-size: 10.5px; color: var(--slate);">${escHtml(u.email)}</td>
+            <td>${roleOf(u).label}</td>
+            <td>${sbLabel(u.subBranch)}</td>
+          </tr>`).join("")}</tbody>
+        </table></div>` : `<div class="bp-checkin-summary">${escHtml(error || "Loading…")}</div>`}
+        <a class="bp-tool-open" href="${STAFF_SHEET_URL}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:12px;">Open the staff sheet →</a>
+      </div>`;
   }
 
   function renderHome() {
@@ -1494,6 +1504,8 @@
     else if (navId === "staffroles") renderAdminPage();
     else renderDeptPage(navId);
   }
+
+  resumeSession();
 })();
 </script>
 </body>
