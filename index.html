@@ -247,6 +247,13 @@
   .bp-code-note strong, .bp-code-note span, .bp-code-note small { display: block; }
   .bp-code-note span { font-size: 13px; }
   .bp-code-note small { font-size: 12px; color: var(--slate); margin-top: 6px; overflow-wrap: anywhere; }
+  .bp-login-alt { width: 100%; background: none; border: none; margin-top: 12px; padding: 10px 2px; font: inherit; font-size: 13px; line-height: 1.6; color: var(--ink); text-decoration: underline; cursor: pointer; }
+  .bp-login-alt span { display: block; font-size: 12px; }
+  .bp-pass-row { position: relative; }
+  .bp-pass-row .bp-login-input { padding-right: 68px; }
+  .bp-show { position: absolute; right: 4px; top: 4px; height: 38px; min-width: 56px; background: none; border: none; font: inherit; font-size: 13px; color: var(--ink); text-decoration: underline; cursor: pointer; }
+  .bp-pass-hint { text-align: left; font-size: 12.5px; line-height: 1.6; color: var(--slate); margin: 0 0 14px; }
+  .bp-pass-hint span { display: block; font-size: 12px; }
   .bp-login-links { display: flex; justify-content: space-between; margin-top: 8px; }
   .bp-login-links button { background: none; border: none; padding: 10px 2px; font: inherit; font-size: 13px; color: var(--ink); text-decoration: underline; cursor: pointer; }
   .bp-login-status { font-size: 13px; line-height: 1.5; color: var(--rust); margin-top: 10px; text-align: left; min-height: 0; }
@@ -280,15 +287,33 @@
         <div id="bpLoginWait"><p class="bp-sub" style="margin:0">Checking your sign-in…</p></div>
         <form id="bpEmailForm" hidden novalidate>
           <label class="bp-login-label" for="bpEmail">Your company email<span lang="th">อีเมลบริษัทของคุณ</span><span lang="my">သင့်ကုမ္ပဏီအီးမေးလ်</span></label>
-          <input class="bp-login-input" id="bpEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@synpitarn.com" required />
-          <button class="bp-login-btn" type="submit">Get a code<span lang="th">ขอรหัส</span><span lang="my">ကုဒ်တောင်းမည်</span></button>
+          <input class="bp-login-input" id="bpEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@synpitarn.com" required />
+          <label class="bp-login-label" for="bpPassword">Password<span lang="th">รหัสผ่าน</span><span lang="my">စကားဝှက်</span></label>
+          <div class="bp-pass-row"><input class="bp-login-input" id="bpPassword" name="password" type="password" autocomplete="current-password" required /><button type="button" class="bp-show" data-for="bpPassword" aria-label="Show password">Show</button></div>
+          <button class="bp-login-btn" type="submit">Sign in<span lang="th">เข้าสู่ระบบ</span><span lang="my">ဝင်ရောက်မည်</span></button>
+          <button class="bp-login-alt" type="button" id="bpNeedCode">First time, or forgot your password?<span lang="th">ใช้ครั้งแรก หรือลืมรหัสผ่าน</span><span lang="my">ပထမဆုံးအကြိမ် သို့မဟုတ် စကားဝှက် မေ့နေပါသလား</span></button>
+        </form>
+        <form id="bpAskForm" hidden novalidate>
+          <p class="bp-sub" style="margin:12px 0 16px">Get a 6-digit code, then create your password.</p>
+          <label class="bp-login-label" for="bpAskEmail">Your company email<span lang="th">อีเมลบริษัทของคุณ</span><span lang="my">သင့်ကုမ္ပဏီအီးမေးလ်</span></label>
+          <input class="bp-login-input" id="bpAskEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@synpitarn.com" required />
+          <button class="bp-login-btn" type="submit">Get a code<span lang="th">ขอรหัส 6 หลัก</span><span lang="my">ကုဒ်တောင်းမည်</span></button>
+          <div class="bp-login-links"><button type="button" class="bp-back">Back to sign in</button></div>
         </form>
         <form id="bpCodeForm" hidden novalidate>
           <div class="bp-code-note"><strong id="bpCodeSent"></strong><span lang="th" id="bpCodeSentTh"></span><span lang="my" id="bpCodeSentMy"></span><small id="bpCodeFor"></small></div>
           <label class="bp-login-label" for="bpCode">6-digit code<span lang="th">รหัส 6 หลัก</span><span lang="my">ဂဏန်း ၆ လုံးကုဒ်</span></label>
           <input class="bp-login-input bp-login-code" id="bpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required />
-          <button class="bp-login-btn" type="submit">Sign in<span lang="th">เข้าสู่ระบบ</span><span lang="my">ဝင်ရောက်မည်</span></button>
-          <div class="bp-login-links"><button type="button" id="bpResend">Send a new code</button><button type="button" id="bpChangeEmail">Use another email</button></div>
+          <button class="bp-login-btn" type="submit">Next<span lang="th">ถัดไป</span><span lang="my">ရှေ့ဆက်မည်</span></button>
+          <div class="bp-login-links"><button type="button" id="bpResend">Send a new code</button><button type="button" class="bp-back">Back to sign in</button></div>
+        </form>
+        <form id="bpPassForm" hidden novalidate>
+          <p class="bp-sub" id="bpPassFor" style="margin:12px 0 16px"></p>
+          <input type="email" id="bpPassUser" autocomplete="username" tabindex="-1" aria-hidden="true" readonly style="position:absolute;opacity:0;height:1px;width:1px;pointer-events:none" />
+          <label class="bp-login-label" for="bpNewPass">Create a password<span lang="th">ตั้งรหัสผ่านใหม่</span><span lang="my">စကားဝှက်အသစ် သတ်မှတ်ပါ</span></label>
+          <div class="bp-pass-row"><input class="bp-login-input" id="bpNewPass" type="password" autocomplete="new-password" aria-describedby="bpPassHint" required /><button type="button" class="bp-show" data-for="bpNewPass" aria-label="Show password">Show</button></div>
+          <p class="bp-pass-hint" id="bpPassHint">At least 8 characters. Don't use your name.<span lang="th">อย่างน้อย 8 ตัวอักษร ห้ามใช้ชื่อของคุณ</span><span lang="my">အနည်းဆုံး စာလုံး ၈ လုံး၊ သင့်နာမည် မသုံးပါနှင့်</span></p>
+          <button class="bp-login-btn" type="submit">Save and sign in<span lang="th">บันทึกและเข้าสู่ระบบ</span><span lang="my">သိမ်းပြီး ဝင်ရောက်မည်</span></button>
         </form>
         <button class="bp-login-btn" id="bpRetryBtn" type="button" hidden>Try again</button>
         <div class="bp-login-status" id="bpLoginStatus" role="alert"></div>
@@ -1052,9 +1077,9 @@
   function showLogin(part, message) {
     $id("bpApp").style.display = "none";
     $id("bpLoginScreen").style.display = "block";
-    ["bpLoginWait", "bpEmailForm", "bpCodeForm", "bpRetryBtn"].forEach(id => { $id(id).hidden = id !== part; });
+    ["bpLoginWait", "bpEmailForm", "bpAskForm", "bpCodeForm", "bpPassForm", "bpRetryBtn"].forEach(id => { $id(id).hidden = id !== part; });
     $id("bpLoginStatus").textContent = message || "";
-    const box = part === "bpCodeForm" ? $id("bpCode") : part === "bpEmailForm" ? $id("bpEmail") : null;
+    const box = $id({ bpEmailForm: "bpEmail", bpAskForm: "bpAskEmail", bpCodeForm: "bpCode", bpPassForm: "bpNewPass" }[part]);
     if (box) box.focus();
   }
 
@@ -1095,6 +1120,8 @@
     try { await work(); } catch (err) { $id("bpLoginStatus").textContent = err.message; }
     finally { buttons.forEach(b => { b.disabled = false; }); }
   }
+  const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let setKey = ""; // proves the code was right, until the new password is saved
   async function sendCode() {
     const sent = await portalApi("requestCode", { email: loginEmail }), own = sent.to === "self";
     $id("bpCode").value = "";
@@ -1104,24 +1131,57 @@
     $id("bpCodeFor").textContent = "For " + loginEmail + ". If this email isn't on the staff list, no code was sent.";
     showLogin("bpCodeForm");
   }
+  function readEmail(id) {
+    loginEmail = $id(id).value.trim().toLowerCase();
+    if (EMAIL_OK.test(loginEmail)) return true;
+    $id("bpLoginStatus").textContent = "Please enter your full company email.";
+    return false;
+  }
+  function enter(r) {
+    setToken(r.token);
+    ["bpPassword", "bpNewPass", "bpCode"].forEach(id => { $id(id).value = ""; });
+    setKey = "";
+    showApp(r.user);
+  }
   $id("bpEmailForm").addEventListener("submit", e => {
     e.preventDefault();
-    loginEmail = $id("bpEmail").value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail)) { $id("bpLoginStatus").textContent = "Please enter your full company email."; return; }
-    busy(e.target, sendCode);
+    if (!readEmail("bpEmail")) return;
+    const password = $id("bpPassword").value;
+    if (!password) { $id("bpLoginStatus").textContent = "Please enter your password."; return; }
+    busy(e.target, async () => enter(await portalApi("signIn", { email: loginEmail, password: password })));
+  });
+  $id("bpNeedCode").addEventListener("click", () => { $id("bpAskEmail").value = $id("bpEmail").value; showLogin("bpAskForm"); });
+  $id("bpAskForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (readEmail("bpAskEmail")) busy(e.target, sendCode);
   });
   $id("bpCodeForm").addEventListener("submit", e => {
     e.preventDefault();
     const code = $id("bpCode").value.replace(/\D/g, "");
     if (code.length !== 6) { $id("bpLoginStatus").textContent = "Please enter all 6 digits."; return; }
     busy(e.target, async () => {
-      const r = await portalApi("verifyCode", { email: loginEmail, code: code });
-      setToken(r.token);
-      showApp(r.user);
+      setKey = (await portalApi("verifyCode", { email: loginEmail, code: code })).setKey;
+      $id("bpPassUser").value = loginEmail;
+      $id("bpPassFor").textContent = "For " + loginEmail;
+      $id("bpNewPass").value = "";
+      showLogin("bpPassForm");
+    });
+  });
+  $id("bpPassForm").addEventListener("submit", e => {
+    e.preventDefault();
+    busy(e.target, async () => {
+      try { enter(await portalApi("setPassword", { email: loginEmail, setKey: setKey, password: $id("bpNewPass").value })); }
+      catch (err) { if (err.code === "restart") showLogin("bpAskForm"); throw err; }
     });
   });
   $id("bpResend").addEventListener("click", () => busy($id("bpCodeForm"), sendCode));
-  $id("bpChangeEmail").addEventListener("click", () => showLogin("bpEmailForm"));
+  document.querySelectorAll(".bp-back").forEach(b => b.addEventListener("click", () => showLogin("bpEmailForm")));
+  document.querySelectorAll(".bp-show").forEach(b => b.addEventListener("click", () => {
+    const box = $id(b.dataset.for), show = box.type === "password";
+    box.type = show ? "text" : "password";
+    b.textContent = show ? "Hide" : "Show";
+    b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  }));
   $id("bpRetryBtn").addEventListener("click", resumeSession);
   $id("bpSignOutBtn").addEventListener("click", signOut);
   // Signing out in one tab signs out the others.
