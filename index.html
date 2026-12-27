@@ -209,6 +209,67 @@
   .bp-section-num { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; background: var(--ink); color: var(--brass); font-family: var(--font-mono); font-weight: 700; font-size: 10px; margin-right: 8px; vertical-align: middle; position: relative; top: -1px; }
 
   /* ---------- HR: Staff Daily Check-in ---------- */
+  /* ---------- Home ---------- */
+  .bp-home-me { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--teal-soft); border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; line-height: 1.5; }
+  .bp-home-me.todo { background: var(--brass-soft); }
+  .bp-home-me a { background: var(--ink); color: var(--paper); border-radius: 6px; padding: 10px 16px; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .bp-home-go { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .bp-home-go > * { display: flex; align-items: center; gap: 10px; min-height: 52px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+  .bp-home-go > *:hover { border-color: var(--brass); background: var(--brass-soft); }
+  .bp-home-go > *:focus-visible, .bp-home-me a:focus-visible, .bp-home-refresh:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+  @media (max-width: 980px) { .bp-home-go { grid-template-columns: repeat(2, 1fr); } }
+  .bp-home-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .bp-home-refresh { background: none; border: none; padding: 6px 0; font-family: var(--font-body); font-size: 12.5px; color: var(--ink); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+  .bp-home-total { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 2px 0 0; }
+  .bp-home-branch { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 12px; }
+  .bp-home-branch h4 { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 9px; font-size: 13.5px; font-weight: 600; }
+  .bp-home-branch h4 span { font-weight: 400; color: var(--slate); white-space: nowrap; }
+  .bp-home-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px 8px; }
+  .bp-home-person { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 13.5px; line-height: 1.35; }
+  .bp-home-person small { display: block; font-size: 12px; color: var(--slate); }
+  .bp-home-person.wait .bp-checkin-photo { background: none; border: 1.5px dashed #8A8F98; color: var(--slate); }
+  .bp-home-off { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; }
+  .bp-home-off li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--rule); }
+  .bp-home-off li:first-child { border-top: none; }
+  .bp-home-off span { font-size: 12px; font-weight: 600; border-radius: 20px; padding: 3px 10px; }
+  .bp-home-note { font-size: 13px; line-height: 1.5; color: var(--slate); margin: 6px 0 0; }
+  .bp-home-hol { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.35; margin: 4px 0 2px; }
+
+  /* ---------- Phones and small tablets ---------- */
+  body { margin: 0; }
+  .bp-menu-btn, .bp-menu-user { display: none; }
+  .bp-nav-item:focus-visible, .bp-menu-btn:focus-visible, .bp-signout:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+  @media (max-width: 820px) {
+    .bp-header { position: sticky; top: 0; z-index: 30; flex-wrap: nowrap; padding: 8px 14px; }
+    .bp-header-right { display: none; }
+    .bp-brand { gap: 10px; min-width: 0; }
+    .bp-brand-text { min-width: 0; }
+    .bp-brand-text h1 { font-size: 15.5px; line-height: 1.25; }
+    .bp-brand-text span { display: none; }
+    .bp-menu-btn { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; min-height: 44px; padding: 0 14px; border: 1px solid #5B6C80; border-radius: 8px; background: var(--ink-soft); color: var(--paper); font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .bp-menu-btn i { width: 16px; height: 12px; border-top: 2px solid; border-bottom: 2px solid; position: relative; }
+    .bp-menu-btn i::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 2px; background: currentColor; }
+    .bp-body { min-height: 0; }
+    .bp-sidebar { display: none; position: fixed; left: 0; right: 0; top: var(--menu-top, 64px); z-index: 29; max-height: calc(100vh - var(--menu-top, 64px)); max-height: calc(100dvh - var(--menu-top, 64px)); overflow-y: auto; border-right: none; border-bottom: 3px solid var(--brass); padding: 10px 12px 14px; box-shadow: 0 14px 28px rgba(27,42,61,0.28); }
+    .bp-sidebar.open { display: block; }
+    .bp-nav-eyebrow { display: none; }
+    .bp-nav-item { min-height: 46px; font-size: 15px; padding: 9px 10px; }
+    .bp-menu-user { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); margin-top: 8px; padding: 12px 10px 0; font-size: 14px; line-height: 1.4; }
+    .bp-menu-user small { display: block; font-size: 12px; color: var(--slate); }
+    .bp-menu-user .bp-signout { min-height: 44px; padding: 0 14px; font-family: var(--font-body); font-size: 13.5px; flex-shrink: 0; }
+    .bp-main { padding: 18px 14px 28px; }
+    .bp-panel { padding: 15px 14px; }
+    .bp-hr-section { scroll-margin-top: 72px; }
+  }
+  @media (max-width: 600px) {
+    .bp-org-avatar { width: 60px; height: 78px; border-radius: 8px; font-size: 18px; margin-bottom: 5px; }
+    .bp-org-box { min-width: 92px; padding: 7px 6px; }
+    .bp-org-box.bp-org-branch { padding: 8px 14px; }
+    .bp-org-children-row { gap: 18px 8px; }
+  }
+  .bp-columns > * { min-width: 0; }
+  .bp-table-scroll { overflow-x: auto; }
+
   .bp-checkin-datebar { display: flex; align-items: center; gap: 9px; margin: 14px 0 12px 0; }
   .bp-checkin-datebar label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); }
   .bp-checkin-datebar input[type="date"] { font-family: var(--font-body); font-size: 12.5px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); }
@@ -331,6 +392,7 @@
           <span>Loan Ops Portal</span>
         </div>
       </div>
+      <button class="bp-menu-btn" id="bpMenuBtn" type="button" aria-expanded="false" aria-controls="bpSidebar"><i aria-hidden="true"></i><span id="bpMenuText">Menu</span></button>
       <div class="bp-header-right">
         <div class="bp-identity">
           <div class="bp-avatar" id="bpAvatarInit"></div>
@@ -344,9 +406,10 @@
     </div>
 
     <div class="bp-body">
-      <div class="bp-sidebar">
+      <div class="bp-sidebar" id="bpSidebar">
         <div class="bp-nav-eyebrow">Menu</div>
         <ul class="bp-nav-list" id="bpNavList"></ul>
+        <div class="bp-menu-user"><div><span id="bpMenuName"></span><small id="bpMenuRole"></small></div><button class="bp-signout" id="bpMenuSignOut" type="button">Sign out</button></div>
       </div>
 
       <div class="bp-main" id="bpMain"></div>
@@ -954,7 +1017,7 @@
     return `
       <h3>${table.title}</h3>
       <p class="bp-sub">${table.subtitle}</p>
-      <table class="bp-table">
+      <div class="bp-table-scroll"><table class="bp-table">
         <thead><tr><th>Officer</th>${showSb ? "<th>Sub-Branch</th>" : ""}<th>Portfolio</th><th>Collection</th><th>Status</th></tr></thead>
         <tbody>
           ${table.rows.map(o => `
@@ -969,7 +1032,7 @@
               <td><span class="bp-tag ${o.status}">${o.label}</span></td>
             </tr>`).join("")}
         </tbody>
-      </table>`;
+      </table></div>`;
   }
 
   function parseFirstNum(str) { const m = String(str).match(/[\d.]+/); return m ? parseFloat(m[0]) : 0; }
@@ -988,16 +1051,6 @@
     else if (sample.toLowerCase().includes("day")) formatted = result.toFixed(1) + " days";
     else formatted = Math.round(result).toLocaleString();
     return { label: vals[0].label, value: formatted, delta: "Combined across all 3 sub-branches" };
-  }
-
-  function topSuggestionAcrossBranches(deptKey) {
-    const d = departments[deptKey];
-    for (const sb of subBranches) {
-      const risky = d.bySubBranch[sb.id].suggestions.find(s => s.type === "risk");
-      if (risky) return Object.assign({}, risky, { dept: d.title + " · " + sb.label });
-    }
-    const sb0 = subBranches[0];
-    return Object.assign({}, d.bySubBranch[sb0.id].suggestions[0], { dept: d.title + " · " + sb0.label });
   }
 
   function getDeptViewData(deptKey, selection) {
@@ -1034,8 +1087,11 @@
 
   function renderNav(user) {
     const navList = document.getElementById("bpNavList");
-    navList.innerHTML = buildNav(user).map(n => `<li class="bp-nav-item" data-nav="${n.id}"><span class="bp-nav-icon">${n.icon}</span>${n.label}</li>`).join("");
-    document.querySelectorAll(".bp-nav-item").forEach(el => el.addEventListener("click", () => setActive(el.dataset.nav)));
+    navList.innerHTML = buildNav(user).map(n => `<li class="bp-nav-item" data-nav="${n.id}" role="button" tabindex="0"><span class="bp-nav-icon">${n.icon}</span>${n.label}</li>`).join("");
+    document.querySelectorAll(".bp-nav-item").forEach(el => {
+      el.addEventListener("click", () => setActive(el.dataset.nav));
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActive(el.dataset.nav); } });
+    });
   }
 
   const $id = id => document.getElementById(id);
@@ -1090,6 +1146,8 @@
     $id("bpAvatarInit").textContent = currentUser.initials;
     $id("bpIdentityName").textContent = user.name;
     $id("bpIdentityRole").textContent = roleOf(user).label + (user.subBranch ? " · " + sbLabel(user.subBranch) : "");
+    $id("bpMenuName").textContent = user.name;
+    $id("bpMenuRole").textContent = $id("bpIdentityRole").textContent;
     renderNav(user);
     setActive("home");
     loadStaffDirectory();
@@ -1097,6 +1155,7 @@
 
   function signOut() {
     setToken("");
+    toggleMenu(false);
     currentUser = null; directory = []; staffProblems = [];
     $id("bpMain").innerHTML = "";
     $id("bpCode").value = "";
@@ -1184,6 +1243,20 @@
   }));
   $id("bpRetryBtn").addEventListener("click", resumeSession);
   $id("bpSignOutBtn").addEventListener("click", signOut);
+  $id("bpMenuSignOut").addEventListener("click", signOut);
+
+  // Phone menu: opens below the header, closes after a choice, a tap outside, or Escape.
+  function toggleMenu(open) {
+    const header = document.querySelector(".bp-header");
+    $id("bpSidebar").style.setProperty("--menu-top", Math.max(0, header.getBoundingClientRect().bottom) + "px");
+    $id("bpSidebar").classList.toggle("open", open);
+    $id("bpMenuBtn").setAttribute("aria-expanded", String(open));
+    $id("bpMenuText").textContent = open ? "Close" : "Menu";
+  }
+  const menuOpen = () => $id("bpSidebar").classList.contains("open");
+  $id("bpMenuBtn").addEventListener("click", () => toggleMenu(!menuOpen()));
+  document.addEventListener("click", e => { if (menuOpen() && !e.target.closest("#bpSidebar, #bpMenuBtn")) toggleMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && menuOpen()) { toggleMenu(false); $id("bpMenuBtn").focus(); } });
   // Signing out in one tab signs out the others.
   window.addEventListener("storage", e => { if (e.key === SESSION_KEY && !e.newValue && currentUser) signOut(); });
 
@@ -1200,6 +1273,7 @@
       directory = data.staff; staffProblems = data.problems || [];
       if (activeNav === "staffroles") renderAdminPage();
       if (activeNav === "hr") refreshOrgPhotos();
+      if (activeNav === "home") paintHomeTeam();
     } catch (err) {
       console.error(err); // the organization chart shows initials instead of photos
       if (currentUser && activeNav === "staffroles") renderAdminPage("Couldn't load the staff list. " + err.message);
@@ -1257,21 +1331,18 @@
   // its code). It always reflects the current day server-side with no
   // historical lookup, so this is only meaningful when viewing today.
   // Keyed by "Nickname - LocalName"; re-keyed here by nickname to match.
+  async function readLeaveToday() {
+    const res = await fetch(KIOSK_API_URL + "?action=leaveToday");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const raw = await res.json();
+    if (!raw || raw.error) throw new Error("no leave data");
+    const byNickname = {};
+    Object.keys(raw).forEach(key => { byNickname[key.split(/\s*-\s*/)[0].trim().toLowerCase()] = raw[key]; });
+    return byNickname;
+  }
   async function fetchLeaveToday() {
-    if (!KIOSK_API_URL) return {};
-    try {
-      const res = await fetch(KIOSK_API_URL + "?action=leaveToday");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const raw = await res.json();
-      const byNickname = {};
-      Object.keys(raw).forEach(key => {
-        const nick = key.split(/\s*-\s*/)[0].trim().toLowerCase();
-        byNickname[nick] = raw[key];
-      });
-      return byNickname;
-    } catch (err) {
-      return {}; // leave info is a nice-to-have overlay — fail quietly
-    }
+    try { return await readLeaveToday(); }
+    catch (err) { return {}; } // leave info is a nice-to-have overlay here: fail quietly
   }
 
   // Picks dark or light text so it stays readable against whatever leave
@@ -1368,17 +1439,17 @@
         <div id="bpCheckinResults"><div class="bp-checkin-summary">Loading…</div></div>
       </div>
 
-      <div class="bp-panel bp-hr-section">
+      <div class="bp-panel bp-hr-section" id="bpHr3">
         ${renderSectionHead(3, "Monthly OT Form", "Submit overtime hours for the month")}
         ${renderOtEmbed()}
       </div>
 
-      <div class="bp-panel bp-hr-section">
+      <div class="bp-panel bp-hr-section" id="bpHr4">
         ${renderSectionHead(4, "Employee Work Schedule", "Monthly shift schedule")}
                 ${renderScheduleEmbed()}
       </div>
 
-      <div class="bp-panel bp-hr-section">
+      <div class="bp-panel bp-hr-section" id="bpHr5">
         ${renderSectionHead(5, "Company Holidays", "Officially signed holiday list")}
         ${renderHolidayShell()}
       </div>
@@ -1497,76 +1568,158 @@
       </div>`;
   }
 
+  // ---------- Home: today's real check-ins, leave and next holiday ----------
+  let homeData = null, homeLoadedAt = 0;
+
   function renderHome() {
-    const role = roleOf(currentUser);
-    const main = document.getElementById("bpMain");
-
-    if (!role.dept) {
-      const flagshipKpis = [
-        Object.assign({}, aggregateKpi("collection", 0, "avg"), { dept: "Collection" }),
-        Object.assign({}, aggregateKpi("finance", 0, "sum"), { dept: "Finance" }),
-        Object.assign({}, departments.hr.kpis[2], { dept: "HR" }),
-        Object.assign({}, aggregateKpi("cs", 0, "sum"), { dept: "Customer Service" }),
-        Object.assign({}, departments.admin.kpis[0], { dept: "Admin" }),
-      ];
-      const mixedSuggestions = [
-        topSuggestionAcrossBranches("collection"),
-        topSuggestionAcrossBranches("finance"),
-        Object.assign({}, departments.hr.suggestions[0], { dept: "HR" }),
-        topSuggestionAcrossBranches("cs"),
-        Object.assign({}, departments.admin.suggestions[0], { dept: "Admin" }),
-      ];
-      const mixedFiles = Object.keys(departments).map(k => Object.assign({}, departments[k].files[0], { dept: departments[k].title }));
-
-      main.innerHTML = `
-        <div class="bp-page-title"><h2>Good day, ${currentUser.name}</h2><p>${role.label} · Combined view across SSK Main Branch, Big C Mahachai Service Center & Khok Kham Service Center</p></div>
-        ${renderKpis(flagshipKpis, { showDept: true })}
-        <div class="bp-columns">
-          <div class="bp-panel">
-            <h3>Today across the network</h3>
-            <p class="bp-sub">Top flag from each department</p>
-            ${renderSuggestions(mixedSuggestions, { showDept: true })}
-          </div>
-          <div class="bp-panel">
-            <h3>Recently updated</h3>
-            <p class="bp-sub">One highlight file per department</p>
-            <ul class="bp-doc-list">
-              ${mixedFiles.map(f => `<li class="bp-doc">${fileIcon(f)}<div><div>${f.name}</div><div class="bp-doc-meta">${f.dept} · Updated ${f.updated}</div></div></li>`).join("")}
-            </ul>
-          </div>
-        </div>
-        <div class="bp-sample-flag">✎ Sample data shown here — this would pull from your real Drive files and logs once connected. Open any department tab to drill into a specific sub-branch.</div>
-      `;
-      return;
-    }
-
-    const d = departments[role.dept];
-    const sd = d.bySubBranch ? d.bySubBranch[currentUser.subBranch] : d;
-    main.innerHTML = `
-      <div class="bp-page-title"><h2>Good day, ${currentUser.name}<span class="bp-subbranch-chip">${sbLabel(currentUser.subBranch)}</span></h2><p>${role.label} — here's what's relevant to you today</p></div>
-      ${renderKpis(sd.kpis.slice(0, 3))}
+    const h = new Date().getHours(), role = roleOf(currentUser);
+    const nick = extractEnglishNickname(currentUser.nickName) || currentUser.name;
+    document.getElementById("bpMain").innerHTML = `
+      <div class="bp-page-title">
+        <h2>Good ${h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"}, ${escHtml(nick)}</h2>
+        <p style="font-size:13px">${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${role.label}</p>
+      </div>
+      <div id="bpHomeMe"></div>
+      <div class="bp-home-go">
+        <button type="button" data-hr="bpHr3"><span class="bp-tool-icon" aria-hidden="true">OT</span>OT form</button>
+        <button type="button" data-hr="bpHr4"><span class="bp-tool-icon" aria-hidden="true">WS</span>Work schedule</button>
+        <a href="${departments.hr.checkInTool.url}" target="_blank" rel="noopener noreferrer"><span class="bp-tool-icon" aria-hidden="true">IN</span>Check-in app</a>
+        <a href="${departments.collection.tools.find(t => t.name === "TDR").url}" target="_blank" rel="noopener noreferrer"><span class="bp-tool-icon" aria-hidden="true">TDR</span>TDR</a>
+      </div>
       <div class="bp-columns">
         <div class="bp-panel">
-          <h3>For you today</h3>
-          <p class="bp-sub">Suggestions from ${d.title} data at ${sbLabel(currentUser.subBranch)}</p>
-          ${renderSuggestions(sd.suggestions.slice(0, 2))}
+          <div class="bp-home-head"><h3>Who's in today</h3><button type="button" class="bp-home-refresh" id="bpHomeRefresh">Refresh</button></div>
+          <div id="bpHomeTeam" aria-live="polite"><p class="bp-home-note">Loading…</p></div>
         </div>
-        <div class="bp-panel">
-          <h3>Your quick files</h3>
-          <p class="bp-sub">Most-used in ${d.title}</p>
-          ${renderFileList(d.files.slice(0, 4))}
-          <button class="bp-open-link" id="bpOpenDeptLink">Open full ${d.title} workspace →</button>
+        <div style="display:grid;gap:16px">
+          <div class="bp-panel"><h3>Off today</h3><div id="bpHomeOff"><p class="bp-home-note">Loading…</p></div></div>
+          <div class="bp-panel"><h3>Next holiday</h3><div id="bpHomeHol"><p class="bp-home-note">Loading…</p></div>
+            <button type="button" class="bp-home-refresh" data-hr="bpHr5">See all holidays</button></div>
         </div>
-      </div>
-      <div class="bp-sample-flag">✎ Sample data shown here — this would pull from your real Drive files and logs once connected.</div>
-    `;
-    const link = document.getElementById("bpOpenDeptLink");
-    if (link) link.addEventListener("click", () => setActive(role.dept));
+      </div>`;
+    document.querySelectorAll("#bpMain [data-hr]").forEach(b => b.addEventListener("click", () => openHrSection(b.dataset.hr)));
+    document.getElementById("bpHomeRefresh").addEventListener("click", loadHomeTeam);
+    homeData = null;
+    loadHomeTeam();
+    loadHomeHoliday();
   }
+
+  async function loadHomeTeam() {
+    const forUser = currentUser, button = document.getElementById("bpHomeRefresh");
+    if (button) { button.disabled = true; button.textContent = "Loading…"; }
+    const [checks, leave] = await Promise.allSettled([signedInApi("checkins", { date: "" }), readLeaveToday()]);
+    if (currentUser !== forUser || activeNav !== "home") return;
+    if (checks.status === "fulfilled") {
+      homeLoadedAt = Date.now();
+      homeData = { checks: checks.value, leave: leave.status === "fulfilled" ? leave.value : null };
+      paintHomeTeam();
+    } else {
+      homeData = null;
+      document.getElementById("bpHomeMe").innerHTML = "";
+      document.getElementById("bpHomeTeam").innerHTML = document.getElementById("bpHomeOff").innerHTML =
+        `<p class="bp-home-note">Couldn't load today's check-ins. Tap Refresh to try again.</p>`;
+    }
+    const again = document.getElementById("bpHomeRefresh");
+    again.disabled = false;
+    again.textContent = checks.status === "fulfilled" ? "Updated " + new Date().toTimeString().slice(0, 5) + " · Refresh" : "Refresh";
+  }
+
+  function homePerson(p, entry) {
+    const initials = escHtml(initialsFor(p.nickname));
+    const face = entry && entry.checkinPhoto
+      ? `<img class="bp-checkin-photo" src="${escHtml(entry.checkinPhoto)}" alt="" data-initials="${initials}" />`
+      : `<div class="bp-checkin-photo bp-checkin-photo-fallback" aria-hidden="true">${initials}</div>`;
+    const hm = t => String(t).slice(0, 5);
+    const line = !entry ? "Not checked in"
+      : [entry.checkinTime ? "In " + hm(entry.checkinTime) : "", entry.checkoutTime ? "Out " + hm(entry.checkoutTime) : ""].filter(Boolean).join(" · ");
+    return `<div class="bp-home-person${entry ? "" : " wait"}">${face}<div>${escHtml(p.nickname)}<small>${line}</small></div></div>`;
+  }
+
+  function paintHomeTeam() {
+    if (!homeData || !document.getElementById("bpHomeTeam")) return;
+    const { checks, leave } = homeData, off = leave || {};
+    const key = p => p.nickname.toLowerCase();
+    const inside = summarizeCheckins(checks.checkins || []);
+    const missing = checks.notCheckedIn || [];
+    const onLeave = missing.filter(p => off[key(p)]), waiting = missing.filter(p => !off[key(p)]);
+    const expected = inside.length + waiting.length;
+
+    // Grouped by each person's usual branch in the staff sheet (they may be helping elsewhere today).
+    const branchOf = p => { const u = directory.find(x => extractEnglishNickname(x.nickName).toLowerCase() === key(p)); return u ? u.subBranch : ""; };
+    const groups = subBranches.map(b => ({ id: b.id, label: b.label })).concat({ id: "", label: directory.length ? "Other" : "All staff" })
+      .map(g => Object.assign(g, { here: inside.filter(p => branchOf(p) === g.id), wait: waiting.filter(p => branchOf(p) === g.id) }))
+      .filter(g => g.here.length + g.wait.length);
+    document.getElementById("bpHomeTeam").innerHTML = `
+      <p class="bp-home-total">${inside.length} of ${expected} checked in</p>
+      ${leave ? "" : `<p class="bp-home-note">Couldn't load leave, so people on leave may show as not checked in.</p>`}
+      ${groups.map(g => `<div class="bp-home-branch"><h4>${escHtml(g.label)}<span>${g.here.length} of ${g.here.length + g.wait.length}</span></h4>
+        <div class="bp-home-people">${g.here.map(p => homePerson(p, p)).join("")}${g.wait.map(p => homePerson(p, null)).join("")}</div></div>`).join("")}`;
+    document.querySelectorAll("#bpHomeTeam img").forEach(img => {
+      const swap = () => { const d = document.createElement("div"); d.className = "bp-checkin-photo bp-checkin-photo-fallback"; d.textContent = img.dataset.initials; img.replaceWith(d); };
+      if (img.complete && !img.naturalWidth) swap(); else img.addEventListener("error", swap);
+    });
+
+    document.getElementById("bpHomeOff").innerHTML = !leave ? `<p class="bp-home-note">Couldn't load leave. Tap Refresh to try again.</p>`
+      : onLeave.length ? `<ul class="bp-home-off">${onLeave.map(p => {
+          const l = off[key(p)], color = /^#[0-9a-f]{6}$/i.test(l.color) ? l.color : "#EDE6D6";
+          return `<li>${escHtml(p.nickname)}<span style="background:${color};color:${contrastTextFor(color)}">${escHtml(l.label || l.code || "Off")}</span></li>`;
+        }).join("")}</ul>`
+      : `<p class="bp-home-note">Nobody is off today.</p>`;
+
+    // The signed-in person's own status
+    const me = extractEnglishNickname(currentUser.nickName).toLowerCase();
+    const mine = inside.find(p => key(p) === me), myLeave = onLeave.find(p => key(p) === me), iWait = waiting.find(p => key(p) === me);
+    const app = `<a href="${departments.hr.checkInTool.url}" target="_blank" rel="noopener noreferrer">`;
+    document.getElementById("bpHomeMe").innerHTML =
+      mine && mine.checkoutTime ? `<div class="bp-home-me">You checked out at ${escHtml(mine.checkoutTime.slice(0, 5))}.</div>`
+      : mine ? `<div class="bp-home-me">You checked in at ${escHtml(String(mine.checkinTime).slice(0, 5))}.${app}Check out</a></div>`
+      : myLeave ? `<div class="bp-home-me">You're off today: ${escHtml(off[me].label || off[me].code || "day off")}.</div>`
+      : iWait ? `<div class="bp-home-me todo">You haven't checked in today.${app}Check in</a></div>` : "";
+  }
+
+  async function loadHomeHoliday() {
+    const today = todayDateStr(), year = +today.slice(0, 4);
+    const list = async y => {
+      const res = await fetch(KIOSK_API_URL + "?action=holidays&year=" + y);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error("no holidays");
+      return data.filter(h => h.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
+    };
+    let html;
+    try {
+      const next = await list(year) || await list(year + 1);
+      if (next) {
+        const d = new Date(next.date + "T00:00:00"), days = Math.round((d - new Date(today + "T00:00:00")) / 86400000);
+        html = `<p class="bp-home-hol">${escHtml(next.name)}</p><p class="bp-home-note" style="margin-top:0">${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · ${days === 0 ? "today" : days === 1 ? "tomorrow" : "in " + days + " days"}${next.close ? "<br>Office closed" : ""}</p>`;
+      } else html = `<p class="bp-home-note">No upcoming holidays are listed yet.</p>`;
+    } catch (err) { html = `<p class="bp-home-note">Couldn't load the holidays.</p>`; }
+    const box = document.getElementById("bpHomeHol");
+    if (box) box.innerHTML = html;
+  }
+
+  // Opens HR at one section, and holds the position while the parts above it are still loading.
+  function openHrSection(id) {
+    setActive("hr");
+    const main = document.getElementById("bpMain"), target = document.getElementById(id);
+    const go = () => target.isConnected && target.scrollIntoView({ block: "start" });
+    const watch = new ResizeObserver(go);
+    const stop = () => { watch.disconnect(); clearTimeout(timer); ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => window.removeEventListener(t, stop)); };
+    const timer = setTimeout(stop, 8000);
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => window.addEventListener(t, stop, { passive: true }));
+    Array.from(main.children).forEach(el => watch.observe(el));
+    go();
+  }
+
+  // Coming back to the page (for example after checking in) brings the numbers up to date.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && currentUser && activeNav === "home" && Date.now() - homeLoadedAt > 15000) loadHomeTeam();
+  });
 
   function setActive(navId) {
     activeNav = navId;
+    toggleMenu(false);
     document.querySelectorAll(".bp-nav-item").forEach(el => el.classList.toggle("active", el.dataset.nav === navId));
+    window.scrollTo(0, 0);
     if (navId === "home") renderHome();
     else if (navId === "staffroles") renderAdminPage();
     else renderDeptPage(navId);
